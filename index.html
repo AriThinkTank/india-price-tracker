@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Price Tracker</title>
+<meta name="description" content="Retail, wholesale and mandi prices of essential food items in India, and the official rural and urban consumer price index, with price indices built from public government data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">India Price Tracker</p>
+    <h1>How prices of everyday essentials are moving in India</h1>
+    <p class="lede">This page follows the retail and wholesale prices of essential items that the Department of
+      Consumer Affairs collects from across the states, and the prices farmers and traders get in mandis across the
+      country. It also shows the official Consumer Price Index for rural and urban India. Mandi prices are updated twice a day. Retail and wholesale
+      prices are shown whenever the department's figures are available to us. You can read how the indices are built on the <a href="method.html">method page</a>.</p>
+    <p class="updated" id="updated">Loading the latest data…</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="demo-banner" class="banner" hidden>This page is showing made-up test data. None of these numbers are actual prices.</div>
+  <div id="notices"></div>
+
+  <section class="tiles" id="tiles" aria-label="Latest figures"></section>
+
+  <section id="sec-retail">
+    <div class="sec-head">
+      <h2>Retail prices of essentials</h2>
+      <div class="range" data-chart="retail" role="group" aria-label="Time range">
+        <button data-r="90">3M</button><button data-r="182">6M</button><button data-r="365">1Y</button><button data-r="0" class="on">All</button>
+      </div>
+    </div>
+    <p class="note">The index is set to 100 on the base date. A reading of 104 means the same set of items costs
+      about 4% more than it did on that date. Each line is a geometric average of price changes across items, and
+      every item counts equally.</p>
+    <div class="chart tall"><canvas id="c-retail"></canvas></div>
+    <p class="note small ext-note" hidden></p>
+  </section>
+
+  <section id="sec-yoy">
+    <h2>Change over the same month last year</h2>
+    <p class="note">For each month we take the average of the daily index and compare it with the same month a year
+      earlier. This is the figure closest to how inflation is usually reported.</p>
+    <div class="chart"><canvas id="c-yoy"></canvas></div>
+    <p class="empty" id="yoy-empty" hidden>This chart needs thirteen months of data. It will fill in as the
+      collection runs.</p>
+  </section>
+
+  <section id="sec-rw">
+    <div class="sec-head">
+      <h2>Retail and wholesale</h2>
+      <div class="range" data-chart="rw" role="group" aria-label="Time range">
+        <button data-r="90">3M</button><button data-r="182">6M</button><button data-r="365">1Y</button><button data-r="0" class="on">All</button>
+      </div>
+    </div>
+    <p class="note" id="rw-note">Both lines cover the same items, so we can see whether shop prices follow wholesale
+      prices up and down, and how long they take to do so.</p>
+    <div class="chart"><canvas id="c-rw"></canvas></div>
+    <p class="note small ext-note" hidden></p>
+
+    <div class="sec-head sub">
+      <h3>One item at a time</h3>
+      <label>Item <select id="sel-item"></select></label>
+    </div>
+    <p class="note" id="item-note">Retail price per kg (or per litre for milk and oils) next to the wholesale price,
+      converted from per quintal to per kg. The gap between the two lines is what traders, transport and shops add.</p>
+    <div class="chart"><canvas id="c-item"></canvas></div>
+    <p class="note small" id="item-gap"></p>
+  </section>
+
+  <section id="sec-table">
+    <h2>All items</h2>
+    <p class="note" id="items-note"></p>
+    <div class="table-wrap"><table id="t-items" class="data"></table></div>
+  </section>
+
+  <section id="sec-rstates" hidden>
+    <div class="sec-head">
+      <h2>Retail prices by state</h2>
+      <label>Item <select id="sel-rstate"></select></label>
+    </div>
+    <p class="note">The latest retail price reported for each state, with the change from the same state's price four
+      weeks and a year earlier. States that have not reported in the last two weeks are left out.</p>
+    <div class="chart states"><canvas id="c-rstates"></canvas></div>
+    <div class="table-wrap"><table id="t-rstates" class="data"></table></div>
+  </section>
+
+  <section id="sec-cpi" hidden>
+    <div class="sec-head">
+      <h2>Official consumer prices in villages and towns</h2>
+      <div class="range" data-chart="cpi-kind" role="group" aria-label="Measure">
+        <button data-k="general" class="on">All items</button><button data-k="food">Food and beverages</button>
+      </div>
+    </div>
+    <p class="note" id="cpi-note">Year-on-year change in the Consumer Price Index that MoSPI publishes every month
+      for rural and urban India. Rural prices are collected from village markets and urban prices from town and
+      city markets, and each index uses the spending pattern of households in that sector.</p>
+    <div class="range" data-chart="cpi" role="group" aria-label="Time range">
+      <button data-r="24">2Y</button><button data-r="60">5Y</button><button data-r="0" class="on">All</button>
+    </div>
+    <div class="chart"><canvas id="c-cpi"></canvas></div>
+    <p class="note small" id="cpi-link-note"></p>
+
+    <h3 id="cpi-classes-title">Food groups in the latest month</h3>
+    <p class="note" id="cpi-classes-note"></p>
+    <div class="table-wrap"><table id="t-cpi-classes" class="data"></table></div>
+  </section>
+
+  <section id="sec-cpi-states" hidden>
+    <div class="sec-head">
+      <h2>Rural and urban inflation by state</h2>
+      <label>State <select id="sel-cpi-state"></select></label>
+    </div>
+    <p class="note" id="cpi-state-note"></p>
+    <div class="chart"><canvas id="c-cpi-state"></canvas></div>
+    <div class="table-wrap"><table id="t-cpi-states" class="data"></table></div>
+  </section>
+
+  <section id="sec-basket" hidden>
+    <div class="sec-head">
+      <h2>Build your own basket</h2>
+      <label>Prices from <select id="sel-basket-src"></select></label>
+    </div>
+    <p class="note" id="basket-note">Give each item a weight to match what your household buys, and the chart shows
+      how the cost of that basket has moved. A weight of zero leaves the item out. The weights are kept only in this
+      browser tab.</p>
+    <div class="basket-tools">
+      <span id="basket-presets"></span>
+      <label id="basket-sector-label">Sector <select id="sel-basket-sector">
+        <option value="Combined">Combined</option><option value="Rural">Rural</option><option value="Urban">Urban</option>
+      </select></label>
+    </div>
+    <div class="basket">
+      <div class="basket-items" id="basket-items"></div>
+      <div class="basket-chart"><div class="chart"><canvas id="c-basket"></canvas></div>
+        <p class="note small" id="basket-result"></p></div>
+    </div>
+  </section>
+
+  <section id="sec-mandi">
+    <div class="sec-head">
+      <h2>Mandi prices</h2>
+    </div>
+    <p class="note">The mandi index follows the modal price reported by APMC markets for the most widely traded
+      commodities. Each week we compare a market's price for a commodity with its price in the previous week, so
+      a change in which markets report does not move the index. Weeks run Monday to Sunday and only full weeks are
+      shown.</p>
+    <div class="chart"><canvas id="c-mandi"></canvas></div>
+    <p class="empty" id="mandi-empty" hidden>Mandi data will appear here after the first few weeks of collection.</p>
+  </section>
+
+  <section id="sec-top">
+    <div class="sec-head">
+      <h2>Tomato, onion and potato in the mandis</h2>
+      <div class="range" data-chart="top" role="group" aria-label="Time range">
+        <button data-r="30">1M</button><button data-r="90">3M</button><button data-r="365">1Y</button><button data-r="0" class="on">All</button>
+      </div>
+    </div>
+    <p class="note">Median modal price across all reporting markets, in rupees per kg, smoothed over seven days.
+      Prices of these three crops move more than most other food items, and they account for a large part of the month-to-month change in food inflation.</p>
+    <div class="chart"><canvas id="c-top"></canvas></div>
+  </section>
+
+  <section id="sec-spread">
+    <div class="sec-head">
+      <h2>How much prices differ across markets</h2>
+      <label>Commodity <select id="sel-spread"></select></label>
+    </div>
+    <p class="note">The shaded band covers the middle 80% of market prices each day, from the 10th to the 90th
+      percentile. The line is the median. A wide band means the same commodity sells at very different prices in
+      different parts of the country.</p>
+    <div class="chart"><canvas id="c-spread"></canvas></div>
+  </section>
+
+  <section id="sec-states">
+    <div class="sec-head">
+      <h2>Prices by state</h2>
+      <label>Commodity <select id="sel-state"></select></label>
+    </div>
+    <p class="note" id="state-note"></p>
+    <div class="chart states"><canvas id="c-states"></canvas></div>
+    <div class="table-wrap"><table id="t-states" class="data"></table></div>
+  </section>
+
+  <section id="sec-longrun" hidden>
+    <div class="sec-head">
+      <h2>Mandi prices and arrivals over the years</h2>
+      <label>Commodity <select id="sel-longrun"></select></label>
+    </div>
+    <p class="note" id="longrun-note">Monthly average of the all-India modal price, in rupees per kg, and the total
+      quantity that reached the mandis in each month. Seen together, the two charts show whether a rise in prices
+      follows a drop in arrivals. Only complete months are shown.</p>
+    <div class="range" data-chart="longrun" role="group" aria-label="Time range">
+      <button data-r="24">2Y</button><button data-r="60">5Y</button><button data-r="0" class="on">All</button>
+    </div>
+    <h3 class="chart-title">Price, rupees per kg</h3>
+    <div class="chart"><canvas id="c-longrun-price"></canvas></div>
+    <h3 class="chart-title">Arrivals in the mandis, tonnes</h3>
+    <div class="chart short"><canvas id="c-longrun-qty"></canvas></div>
+    <div id="linked-box" hidden>
+      <h3 class="chart-title">Mandi index over the years</h3>
+      <p class="note" id="linked-note"></p>
+      <div class="chart"><canvas id="c-linked"></canvas></div>
+    </div>
+  </section>
+
+  <section id="sec-mtable">
+    <h2>Mandi commodities</h2>
+    <p class="note">Weekly change in each commodity's mandi index, worked out the same way as the overall index.</p>
+    <div class="table-wrap"><table id="t-mandi" class="data"></table></div>
+  </section>
+
+  <section id="sec-data">
+    <h2>Data and downloads</h2>
+    <p class="note">The numbers on this page can be downloaded as CSV files. Each link
+      downloads the file to your computer. Please cite the original sources
+      along with this page.</p>
+    <ul class="downloads" id="downloads"></ul>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Sources: Price Monitoring Division, Department of Consumer Affairs; AGMARKNET mandi prices published on
+      the Open Government Data Platform (data.gov.in); the Consumer Price Index (Rural, Urban and Combined),
+      National Statistics Office, MoSPI; and, for the long-run mandi series, the CEDA Data Portal API,
+      Centre for Economic Data and Analysis, Ashoka University. Apart from the CPI figures, which are MoSPI's own, the indices on
+      this page are not official statistics. <a href="method.html">Method and limitations</a>.</p>
+  </div>
+</footer>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
