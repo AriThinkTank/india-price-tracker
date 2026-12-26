@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | India Price Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Roboto+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="method">
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <a class="brand" href="./">India Price Tracker</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-links" id="nav-links">
+      <a href="./#sec-retail">Retail Prices</a>
+      <a href="./#sec-cpi">Official CPI</a>
+      <a href="./#sec-basket">Your Basket</a>
+      <a href="./#sec-mandi">Mandi Prices</a>
+      <a href="./#sec-longrun">Long Run</a>
+      <a href="./#sec-data">Downloads</a>
+      <a href="method.html" aria-current="page">Method</a>
+    </div>
+  </div>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Method and limitations</p>
+  <h1>How the indices are <em>built</em></h1>
+</header>
+<main>
+<section>
+  <div class="method-grid">
+    <article class="prose">
+  <h2 id="what-this-page-measures">What this page measures</h2>
+  <p>The tracker follows the prices of essential food items in India from two public government sources. It is meant
+    as a quick, daily reading of where prices of everyday items are heading. It is not the Consumer Price Index, and
+    it should be read alongside the official CPI that MoSPI publishes every month.</p>
+
+  <h2 id="sources">Sources</h2>
+  <p><strong>Retail and wholesale prices.</strong> The Price Monitoring Division of the Department of Consumer Affairs
+    collects retail and wholesale prices of essential commodities every day from price reporting centres run by state
+    governments. The department's website shows the all-India average price of each item for the latest day, and the
+    same figures are also available state by state. We use these figures whenever they are available to us, and the
+    retail and wholesale sections of the page appear only when they are. Retail prices are in rupees per kg, except
+    milk and edible oils, which are per litre. Wholesale prices are reported per quintal or per hundred litres, and we
+    divide them by 100 to show them per kg or per litre.</p>
+  <p><strong>Mandi prices.</strong> AGMARKNET collects the minimum, maximum and modal price of each commodity traded in
+    APMC markets, and the Open Government Data Platform publishes the latest days through an API. We collect the full
+    feed every day. The modal price is the price at which most of the produce was sold that day. We convert it from
+    rupees per quintal to rupees per kg.</p>
+
+  <h2 id="the-retail-and-wholesale-index">The retail and wholesale index</h2>
+  <p>Each index compares prices with the base date. For every item and state, we divide the day's price by the same
+    state's price on the base date. For each item, we take the geometric average of these ratios across the states
+    that reported on both days, and an item needs at least three such states (or all of them, if fewer reported on
+    the base date). The index is the geometric average of the item ratios, multiplied by 100. Every item counts
+    equally, however many states report it. Because each state is compared only with itself, a state that skips a day
+    does not move the index. A state that reported nothing on the base date is not part of the index, though its prices
+    still show up in the state chart.</p>
+  <p>The department's website also shows the all-India average price of each item for the latest day. On days after
+    the latest state-wise data, when we have these averages, we carry each line forward from its last state-wise value
+    by the geometric average change in the all-India averages of the same items. These days are shown as a dashed line,
+    and they are replaced with the state-wise figures once those are added.</p>
+  <p>The price shown for each item is the median across the states that reported that day. The weekly, four-weekly
+    and yearly changes in the item table come from the item's own index, worked out as above, so they are not affected
+    by which states reported. We do not use spending weights, because we do not know how much households spend on each
+    item at the level of detail this page works at. With a geometric average, an item whose price doubles has a smaller effect on the
+    index than it would with a simple average.</p>
+  <p>A day is published only if at least 90% of the items in the base date are reported. Group indices need at least
+    half of the items in the group. The retail and wholesale comparison uses only the items for which both prices
+    are reported, so the two lines cover the same goods.</p>
+  <p>The change over a year compares the average of the daily index in a month with the average in the same month a
+    year earlier. The first and the latest month are based only on the days collected so far. This chart stays empty
+    until thirteen months of data have been collected.</p>
+
+  <h2 id="the-mandi-index">The mandi index</h2>
+  <p>Mandi data is uneven. Some markets report every day and some report only once in a while, and the varieties sold
+    in one market are often different from those in another. If we averaged all reported prices, a change in which
+    markets reported on a given day would show up as a change in price. To deal with this, we compare each market with
+    itself.</p>
+  <p>For each commodity, we first take the median price of every market, variety and grade over a week, running Monday
+    to Sunday. We then match those with the same market, variety and grade in the previous week, divide this week's
+    price by last week's, and take the geometric average of those ratios. A commodity needs at least five matched
+    markets to move in a given week. Ratios above 3 or below one third are dropped as likely reporting errors. The
+    weekly changes are then chained together, so the index for a week is the index for the previous week multiplied by
+    that week's change.</p>
+  <p>The overall mandi index uses the commodities reported by the largest number of markets over the last ninety days,
+    along with tomato, onion and potato. Its weekly change is the geometric average of the commodity changes. A week
+    is shown only if at least 60% of these commodities contribute to it. Only full weeks are included, so the latest
+    week appears after it ends.</p>
+  <p>The daily charts for tomato, onion and potato use the median modal price across all markets that reported on
+    that day, smoothed over seven days. These charts are easier to read than the index, but they can move when the
+    mix of reporting markets changes, so the weekly index is the better guide to the direction of prices.</p>
+
+  <h2 id="long-run-mandi-prices-and-arrivals">Long-run mandi prices and arrivals</h2>
+  <p>The long-run section uses the AGMARKNET data as served by the CEDA Data Portal API of the Centre for Economic Data
+    and Analysis at Ashoka University. For each commodity we take CEDA's all-India daily modal price and daily
+    arrivals, and work out the monthly average price and the monthly total arrivals. Prices are converted from rupees
+    per quintal to rupees per kg. CEDA adds new data in monthly batches, so this section runs up to the last complete
+    month that CEDA has published, and the latest month appears once it is complete. These figures are CEDA's
+    all-India aggregates, worked out by CEDA, so they will not match the daily medians in the sections above exactly.</p>
+
+  <p>Once the CEDA data and our own daily collection cover at least one month in common, the two are joined into a
+    single monthly mandi index. For the commodities found in both, we work out a chained monthly index from CEDA's
+    monthly averages and another from the monthly average of our daily medians. The second is scaled to equal the
+    first in the latest month that both cover, and from that month on the line follows our own data. Until the two
+    overlap, the section says where each one starts and ends.</p>
+
+  <h2 id="the-official-consumer-price-index-rural-and-urban">The official Consumer Price Index, rural and urban</h2>
+  <p>This section shows MoSPI's own figures, taken from its open API. MoSPI publishes the CPI separately for rural
+    and urban India, and a combined index from the two. Rural prices are collected from village markets and urban
+    prices from markets in towns and cities, and each index weights items by what households in that sector spend
+    on them. The year-on-year change is MoSPI's published figure where it gives one.</p>
+  <p>MoSPI moved the CPI to a new base year, 2024, from January 2025, with a new basket and new weights. For the
+    all-India index of all items, MoSPI has published a back series on the new base from January 2013, and we use it
+    as it is. For food and beverages, and for the states, the history before 2025 comes from the older series with
+    base 2012. MoSPI published both series for the twelve months of 2025, so we scale the older series to match the
+    new one over those months and join the two at January 2025. The older series used a different basket, so the
+    joined line shows the broad course of prices before 2025, and the figures from 2025 onwards are the ones to
+    compare month by month.</p>
+  <p>The food groups table shows the latest month of the all-India food groups, and the state table shows the
+    latest month for every state. The newest month is provisional, and MoSPI revises it a month later. We fetch the
+    last three months again each time, so the page always carries the revised figures.</p>
+
+  <h2 id="building-your-own-basket">Building your own basket</h2>
+  <p>The basket tool lets you choose how much each item counts. It works on the official CPI item indices (all-India,
+    monthly), on the retail prices, and on the weekly mandi commodity indices. The basket is priced in each period
+    by comparing every item with its own value in the last period the basket was priced, and taking the weighted
+    geometric average of those changes, with your weights. If the items priced in a period carry less than 60% of
+    the basket's weight, that period is left blank. The weights stay in your browser and are not saved.</p>
+  <p>The tool can start from MoSPI's item weights for the base 2024 series, for rural, urban or combined
+    households. Each item on this page is linked to the CPI item it is closest to (atta to "wheat atta", tur dal to
+    "arhar, tur", and so on). Where several of our items match one CPI item, such as the different vegetable oils, that
+    item's weight is shared equally between them, so it is not counted twice.</p>
+
+  <h2 id="things-to-keep-in-mind">Things to keep in mind</h2>
+  <p>The state prices depend on which centres report on a given day, and the quality and variety of an item differ
+    from one centre to another. The retail data is only as recent as the latest figures available to us,
+    and the date of the latest retail data is shown at the top of the page. Prices reported on weekends and holidays are provisional until the
+    department checks them on the next working day. Mandi prices are wholesale prices at the first point of sale, so
+    they tell us about pressure further up the supply chain, and shop prices usually follow with a lag. We never fill
+    in missing days or weeks, and we never go back and change a published value, except when the source itself revises
+    its data.</p>
+  <p>The page does not claim that this data reflects what any household pays. Apart from the official CPI section,
+    it does not cover packaged goods sold online, services, rent, fuel or the other items in the CPI basket.</p>
+
+  <h2 id="how-the-data-is-kept">How the data is kept</h2>
+  <p>Every download is saved as it was received, in compressed form, so the numbers can be rebuilt if a parser changes.
+    The cleaned data is stored in Parquet files, one per day for the current month and one per month after that. The
+    full code and the processing steps are available on request.</p>
+
+  <h2 id="citing-this-page">Citing this page</h2>
+  <p>Please cite the original sources, the Department of Consumer Affairs, AGMARKNET through data.gov.in and, for the
+    long-run series, CEDA at Ashoka University, and this page with the date you accessed it.</p>
+  <p><a href="./">Back to the tracker →</a></p>
+    </article>
+    <nav class="toc" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>
+        <li><a href="#what-this-page-measures"><span class="n">01</span>What this page measures</a></li>
+        <li><a href="#sources"><span class="n">02</span>Sources</a></li>
+        <li><a href="#the-retail-and-wholesale-index"><span class="n">03</span>The retail and wholesale index</a></li>
+        <li><a href="#the-mandi-index"><span class="n">04</span>The mandi index</a></li>
+        <li><a href="#long-run-mandi-prices-and-arrivals"><span class="n">05</span>Long-run mandi prices and arrivals</a></li>
+        <li><a href="#the-official-consumer-price-index-rural-and-urban"><span class="n">06</span>The official Consumer Price Index, rural and urban</a></li>
+        <li><a href="#building-your-own-basket"><span class="n">07</span>Building your own basket</a></li>
+        <li><a href="#things-to-keep-in-mind"><span class="n">08</span>Things to keep in mind</a></li>
+        <li><a href="#how-the-data-is-kept"><span class="n">09</span>How the data is kept</a></li>
+        <li><a href="#citing-this-page"><span class="n">10</span>Citing this page</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <p class="tagline">India Price Tracker</p>
+      <p class="fine">Apart from the CPI figures, which are MoSPI's own, the indices on this site are not official
+        statistics. Long-run mandi data comes from the CEDA Data Portal API, Centre for Economic Data and Analysis,
+        Ashoka University.</p>
+    </div>
+    <div>
+      <p class="head">Explore</p>
+      <ul>
+        <li><a href="./#sec-retail">Retail Prices</a></li>
+        <li><a href="./#sec-cpi">Official CPI</a></li>
+        <li><a href="./#sec-basket">Your Basket</a></li>
+        <li><a href="./#sec-mandi">Mandi Prices</a></li>
+        <li><a href="./#sec-longrun">Long Run</a></li>
+        <li><a href="./#sec-data">Downloads</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="head">Sources</p>
+      <ul>
+        <li><a href="https://fcainfoweb.nic.in/">Department of Consumer Affairs ↗</a></li>
+        <li><a href="https://data.gov.in/">AGMARKNET on data.gov.in ↗</a></li>
+        <li><a href="https://www.mospi.gov.in/">MoSPI ↗</a></li>
+        <li><a href="https://ceda.ashoka.edu.in/">CEDA, Ashoka University ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="head">About</p>
+      <ul>
+        <li><a href="method.html">Method and Limitations</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>
